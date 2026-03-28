@@ -1,0 +1,318 @@
+:root {
+    --bg-color: #0d1117;
+    --text-color: #c9d1d9;
+    --text-muted: #8b949e;
+    --panel-bg: rgba(22, 27, 34, 0.6);
+    --panel-border: rgba(48, 54, 61, 0.6);
+    --primary-color: #58a6ff;
+    --primary-hover: #1f6feb;
+    --secondary-color: #21262d;
+    --secondary-hover: #30363d;
+    --danger-color: #f85149;
+    --danger-hover: #da3633;
+    --success-color: #2ea043;
+    --success-hover: #238636;
+    --table-header-bg: #161b22;
+    --table-row-hover: rgba(56, 139, 253, 0.1);
+    --table-border: #30363d;
+    --input-bg: #0d1117;
+    --input-focus: #58a6ff;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --transition-speed: 0.2s;
+    --border-radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    background-image: radial-gradient(circle at 15% 50%, rgba(88, 166, 255, 0.08), transparent 25%),
+                      radial-gradient(circle at 85% 30%, rgba(46, 160, 67, 0.05), transparent 25%);
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.header {
+    text-align: center;
+    padding: 1rem 0 2rem;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #58a6ff, #A371F7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: transform var(--transition-speed) ease;
+}
+
+.glass-panel:hover {
+    border-color: rgba(88, 166, 255, 0.3);
+}
+
+.input-section h2, .table-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+textarea {
+    width: 100%;
+    height: 180px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    resize: vertical;
+    transition: border-color var(--transition-speed);
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+}
+
+.action-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    align-items: center;
+}
+
+/* File Upload hide actual input */
+#fileInput {
+    display: none;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: var(--font-family);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    border-color: var(--panel-border);
+    color: var(--text-color);
+}
+.btn-secondary:hover {
+    background-color: var(--secondary-hover);
+    border-color: var(--text-muted);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+}
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+}
+.btn-success:hover {
+    background-color: var(--success-hover);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.error-message {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background-color: rgba(248, 81, 73, 0.1);
+    border: 1px solid var(--danger-color);
+    color: #ff7b72;
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+}
+
+.table-header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.controls-right {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+#searchInput {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--panel-border);
+    border-radius: 20px;
+    padding: 0.5rem 1rem 0.5rem 2.2rem;
+    font-size: 0.9rem;
+    width: 250px;
+    transition: all var(--transition-speed);
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: var(--input-focus);
+    width: 280px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    border: 1px solid var(--table-border);
+    border-radius: var(--border-radius);
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--table-border);
+    white-space: nowrap;
+}
+
+th {
+    background-color: var(--table-header-bg);
+    font-weight: 600;
+    color: var(--text-color);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    text-transform: capitalize;
+}
+
+td {
+    color: var(--text-muted);
+    transition: background-color 0.15s, color 0.15s;
+    outline: none;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+tbody tr:hover {
+    background-color: var(--table-row-hover);
+}
+
+tbody tr:hover td {
+    color: var(--text-color);
+}
+
+/* Editable cell focus */
+td:focus {
+    background-color: rgba(88, 166, 255, 0.15);
+    color: #fff;
+    box-shadow: inset 0 0 0 2px var(--input-focus);
+    overflow: visible;
+    white-space: normal;
+    word-break: break-all;
+    z-index: 10;
+    position: relative;
+}
+
+td[contenteditable="true"] {
+    cursor: text;
+}
+
+.no-results-message {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .action-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .table-header-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .controls-right {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #searchInput {
+        width: 100%;
+    }
+    #searchInput:focus {
+        width: 100%;
+    }
+}

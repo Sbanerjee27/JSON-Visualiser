@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus JSON Editor</title>
+    <meta name="description" content="A premium web portal for parsing, editing, and filtering JSON data dynamically.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>Nexus JSON Editor</h1>
+            <p>Seamlessly parse, edit, and filter your JSON data in a dynamic table.</p>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section glass-panel">
+                <h2>Input JSON Data</h2>
+                <div class="input-controls">
+                    <textarea id="jsonInput" placeholder='Paste your JSON array here...&#10;&#10;[&#10;  { "id": 1, "name": "Jane Doe", "role": "Admin", "details": {"active": true} },&#10;  { "id": 2, "name": "John Smith", "role": "User", "details": {"active": false} }&#10;]'></textarea>
+                </div>
+                <div class="action-row">
+                    <div class="file-upload-wrapper">
+                         <input type="file" id="fileInput" accept=".json" />
+                         <label for="fileInput" class="btn btn-secondary">Upload .json</label>
+                    </div>
+                    <button id="loadBtn" class="btn btn-primary">Parse JSON</button>
+                    <button id="clearBtn" class="btn btn-danger">Clear</button>
+                </div>
+                <div id="error-message" class="error-message hidden"></div>
+            </section>
+
+            <section id="tableSection" class="table-section glass-panel hidden">
+                <div class="table-header-controls">
+                    <h2>Data View</h2>
+                    <div class="controls-right">
+                        <div class="search-wrapper">
+                            <input type="text" id="searchInput" placeholder="Search across all fields..." />
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <button id="exportBtn" class="btn btn-success">Export JSON</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="jsonTable">
+                        <thead id="tableHead"></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <div id="no-results-message" class="no-results-message hidden">
+                    No matching results found.
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
