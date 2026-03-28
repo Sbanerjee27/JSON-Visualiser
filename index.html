@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexus JSON Editor</title>
+    <title>JSON Visualiser</title>
     <meta name="description" content="A premium web portal for parsing, editing, and filtering JSON data dynamically.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <body>
     <div class="app-container">
         <header class="header">
-            <h1>Nexus JSON Editor</h1>
+            <h1>JSON Visualiser</h1>
             <p>Seamlessly parse, edit, and filter your JSON data in a dynamic table.</p>
         </header>
 
@@ -41,6 +41,10 @@
                         <div class="search-wrapper">
                             <input type="text" id="searchInput" placeholder="Search across all fields..." />
                             <span class="search-icon">🔍</span>
+                        </div>
+                        <div class="column-controls">
+                            <button id="columnToggleBtn" class="btn btn-secondary">Columns ⚙️</button>
+                            <div id="columnDropdown" class="column-dropdown hidden"></div>
                         </div>
                         <button id="exportBtn" class="btn btn-success">Export JSON</button>
                     </div>

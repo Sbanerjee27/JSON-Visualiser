@@ -12,10 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');
     const exportBtn = document.getElementById('exportBtn');
     const noResultsMessage = document.getElementById('no-results-message');
+    const columnToggleBtn = document.getElementById('columnToggleBtn');
+    const columnDropdown = document.getElementById('columnDropdown');
 
     // State
     let originalData = [];
     let tableKeys = [];
+    let visibleKeys = new Set();
 
     // Events
     loadBtn.addEventListener('click', () => parseAndLoad(jsonInput.value));
@@ -45,6 +48,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     exportBtn.addEventListener('click', () => {
         exportData();
+    });
+
+    columnToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        columnDropdown.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!columnToggleBtn.contains(e.target) && !columnDropdown.contains(e.target)) {
+            columnDropdown.classList.add('hidden');
+        }
     });
 
     function showError(msg) {
@@ -107,6 +121,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            visibleKeys = new Set(tableKeys);
+            renderColumnDropdown();
+
             renderTableHeaders();
             renderTableBody(originalData);
             showTable();
@@ -118,10 +135,36 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function renderColumnDropdown() {
+        columnDropdown.innerHTML = '';
+        tableKeys.forEach(key => {
+            const label = document.createElement('label');
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = visibleKeys.has(key);
+            checkbox.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    visibleKeys.add(key);
+                } else {
+                    if (visibleKeys.size === 1) {
+                        e.target.checked = true;
+                        return;
+                    }
+                    visibleKeys.delete(key);
+                }
+                renderTableHeaders();
+                filterTable(searchInput.value); 
+            });
+            label.appendChild(checkbox);
+            label.appendChild(document.createTextNode(' ' + key));
+            columnDropdown.appendChild(label);
+        });
+    }
+
     function renderTableHeaders() {
         tableHead.innerHTML = '';
         const tr = document.createElement('tr');
-        tableKeys.forEach(key => {
+        tableKeys.filter(k => visibleKeys.has(k)).forEach(key => {
             const th = document.createElement('th');
             th.textContent = key;
             tr.appendChild(th);
@@ -147,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const refIndex = originalData.indexOf(rowObj);
             tr.dataset.refIndex = refIndex;
 
-            tableKeys.forEach(key => {
+            tableKeys.filter(k => visibleKeys.has(k)).forEach(key => {
                 const td = document.createElement('td');
                 let cellValue = rowObj[key] !== undefined ? rowObj[key] : '';
                 
